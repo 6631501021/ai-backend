@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+opencv-python
+ultralytics
+easyocr
+openai>=1.0.0

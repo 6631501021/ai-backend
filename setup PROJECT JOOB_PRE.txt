@@ -1,0 +1,64 @@
+----- front end -----
+***** cd to gg project and run
+npm run dev
+
+----- back end -----
+[cd to backend project before any run]
+
+Create Virtual Environment withit don't disturb other device
+python -m venv venv
+
+***** Turn on venv
+venv\Scripts\activate
+
+Install libary
+pip install ultralytics opencv-python fastapi uvicorn easyocr
+
+Install YOL & Roboflow
+!pip install ultralytics roboflow
+
+Start training
+!yolo train model=yolo11n.pt data={dataset.location}/data.yaml epochs=25 imgsz=640
+
+* If don't have (val) folder change the data.yaml
+* !yolo train model=yolo11n.pt data={dataset.location}/data.yaml epochs=25 imgsz=640
+
+* If the model use CPU Uninstall it 
+* pip uninstall torch torchvision torchaudio -y
+* And install new version using GPU
+* pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+Install libary
+pip install fastapi uvicorn easyocr
+
+***** To run the backend server
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+URL for display (use in front-end)
+<img src="http://localhost:8000/video_feed" class="absolute inset-0 object-cover w-full h-full opacity-100" alt="Live AI Feed">
+
+
+
+------- connect to internet ---------
+//Open CMD
+//run: npx localtunnel --port 8000
+
+//To aother device give them this link and click Visit Site first and //after you can go look the display on Web
+//https://itchy-pugs-sort.loca.lt/video_feed
+
+***** Open CMD
+run: npx cloudflared tunnel --url http://localhost:8000
+(If run already you must change the img src="https://tmp-anonymous-briefs-lying.trycloudflare.com/video_feed to current https)
+
+------- My Web --------
+https://gg-sable-ten.vercel.app/
+
+
+
+
+
+
+
+
+
+

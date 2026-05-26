@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+*Dataset*/
+*dataset*/
+runs/
+
+debug_plate.jpg
+temp_plate_for_api.jpg
+
+*.mp4
+*.avi
+
+*.db
+*.sqlite3
